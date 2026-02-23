@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useRef } from 'react'
 import { HomeIcon, ChevronRight, X, Settings } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
-import SobreNosotros from '@/Layouts/Components/SobreNosotros'
+import SobreNosotros from './Components/SobreNosotros'
 
 interface SubMenuItem {
   id: string
@@ -54,7 +54,7 @@ const menuItems: MenuItem[] = [
 
 const visibleItems = menuItems.filter(i => i.show !== false)
 
-const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen, setSidebarOpen, collapsed, setCollapsed }) => {
+const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen, setSidebarOpen, collapsed }) => {
   const location = useLocation()
   const hoverTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [hovered, setHovered] = useState(false)

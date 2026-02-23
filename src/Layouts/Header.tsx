@@ -1,4 +1,4 @@
-import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import UserMenu from './Components/UserMenu'
 import NotificationMenu from './Components/NotificationMenu'
 import SearchBar from './Components/SearchBar'
@@ -50,9 +50,13 @@ const Header: React.FC<HeaderProps> = ({
           <div>
 
             <p className="text-[11.5px] text-slate-400 leading-tight">
-              Gestiona tu aplicación
+              panel Admin V.1.0.0
             </p>
+
+
           </div>
+
+
         </div>
 
         {/* Right */}

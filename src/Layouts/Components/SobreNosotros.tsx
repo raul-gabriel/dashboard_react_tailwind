@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X, Mail, Phone, MessageCircle, Smartphone, Monitor, Globe, Lightbulb, Rocket, Zap, NetworkIcon, Globe2Icon } from "lucide-react";
+import { X, Mail, Phone, Monitor, Globe, Lightbulb, Rocket, Zap, Smartphone } from "lucide-react";
 
 export default function SobreNosotros({ isExpanded }: { isExpanded: boolean }) {
   const [open, setOpen] = useState(false);

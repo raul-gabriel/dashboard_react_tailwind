@@ -6,7 +6,6 @@ export default function SearchBar() {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const highlight = useCallback((text: string) => {
-    // Limpiar highlights anteriores
     removeHighlights()
 
     if (!text.trim()) return
@@ -16,12 +15,16 @@ export default function SearchBar() {
       NodeFilter.SHOW_TEXT,
       {
         acceptNode(node) {
-          // Ignorar scripts, styles y el propio header/search
           const parent = node.parentElement
           if (!parent) return NodeFilter.FILTER_REJECT
+
           const tag = parent.tagName.toLowerCase()
-          if (['script', 'style', 'noscript', 'input', 'textarea'].includes(tag)) return NodeFilter.FILTER_REJECT
-          if (parent.closest('[data-search-bar]')) return NodeFilter.FILTER_REJECT
+          if (['script', 'style', 'noscript', 'input', 'textarea'].includes(tag))
+            return NodeFilter.FILTER_REJECT
+
+          if (parent.closest('[data-search-bar]'))
+            return NodeFilter.FILTER_REJECT
+
           return node.textContent?.toLowerCase().includes(text.toLowerCase())
             ? NodeFilter.FILTER_ACCEPT
             : NodeFilter.FILTER_REJECT
@@ -30,42 +33,60 @@ export default function SearchBar() {
     )
 
     const nodes: Text[] = []
-    let node
-    while ((node = walker.nextNode())) nodes.push(node as Text)
+    let currentNode: Node | null
+
+    while ((currentNode = walker.nextNode())) {
+      nodes.push(currentNode as Text)
+    }
 
     let firstMatch: HTMLElement | null = null
 
-    nodes.forEach(textNode => {
+    for (const textNode of nodes) {
       const parent = textNode.parentElement
-      if (!parent) return
+      if (!parent) continue
 
-      const regex = new RegExp(`(${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi')
-      const parts = textNode.textContent!.split(regex)
+      const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const regex = new RegExp(`(${escaped})`, 'gi')
 
-      if (parts.length <= 1) return
+      const content = textNode.textContent
+      if (!content) continue
+
+      const parts = content.split(regex)
+      if (parts.length <= 1) continue
 
       const frag = document.createDocumentFragment()
-      parts.forEach(part => {
+
+      for (const part of parts) {
         if (regex.test(part)) {
           const mark = document.createElement('mark')
           mark.className = 'search-highlight'
           mark.textContent = part
-          mark.style.cssText = 'background:#fde047;color:#1a1a1a;border-radius:2px;padding:0 1px;'
+          mark.style.cssText =
+            'background:#fde047;color:#1a1a1a;border-radius:2px;padding:0 1px;'
+
           frag.appendChild(mark)
-          if (!firstMatch) firstMatch = mark
+
+          if (!firstMatch) {
+            firstMatch = mark
+          }
         } else {
           frag.appendChild(document.createTextNode(part))
         }
+
         regex.lastIndex = 0
-      })
+      }
 
       parent.replaceChild(frag, textNode)
-    })
+    }
 
-    // Scroll al primer resultado
-    firstMatch?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    // ✅ ahora NO da error
+    if (firstMatch) {
+      firstMatch.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      })
+    }
   }, [])
-
   const removeHighlights = () => {
     document.querySelectorAll('mark.search-highlight').forEach(mark => {
       const parent = mark.parentNode
