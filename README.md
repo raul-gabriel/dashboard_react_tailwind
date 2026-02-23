@@ -1,73 +1,161 @@
-# React + TypeScript + Vite
+# 📊 Panel Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dashboard administrativo moderno desarrollado con **React + Vite + TailwindCSS**.  
+Incluye autenticación, panel principal, gestión de usuarios y empresas, con una arquitectura modular y escalable.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologías Utilizadas
 
-## React Compiler
+- ⚛️ React
+- ⚡ Vite
+- 🎨 TailwindCSS
+- 🧭 React Router DOM
+- 🎯 Lucide React (iconos)
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+---
 
-## Expanding the ESLint configuration
+## 📦 Instalación
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Clonar el proyecto:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone <tu-repositorio>
+cd panelAdmin
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Instalar dependencias:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm install react-router-dom
+npm install lucide-react
+npm install tailwindcss @tailwindcss/vite
 ```
+
+Ejecutar el proyecto:
+
+```bash
+npm run dev
+```
+
+---
+
+## 📁 Estructura del Proyecto
+
+```bash
+src/
+│
+├── assets/
+│   ├── react.svg
+│   └── tailwind.css
+│
+├── Components/
+│   └── globales/
+│       └── Tarjetas.tsx
+│
+├── Layouts/
+│   ├── AdminLayout.tsx        # Layout principal del panel
+│   ├── Header.tsx             # Cabecera superior
+│   ├── Sidebar.tsx            # Menú lateral
+│   └── Components/
+│       ├── NotificationMenu.tsx
+│       ├── SearchBar.tsx
+│       ├── SobreNosotros.tsx
+│       └── UserMenu.tsx
+│
+├── pages/
+│   ├── Login.tsx              # Pantalla de autenticación
+│   ├── NotFound.tsx           # Página 404
+│   └── panel/
+│       ├── Home.tsx           # Dashboard principal
+│       ├── Usuarios.tsx       # Gestión de usuarios
+│       └── Empresa.tsx        # Gestión de empresas
+│
+├── routes/
+│   └── AppRouter.tsx          # Configuración central de rutas
+│
+└── main.tsx                   # Punto de entrada de la aplicación
+```
+
+---
+
+## 🧩 Arquitectura
+
+El proyecto está organizado en capas claras:
+
+- **Layouts** → Estructura base (Sidebar + Header + contenido dinámico)
+- **Pages** → Vistas principales del sistema
+- **Components** → Componentes reutilizables
+- **Routes** → Manejo centralizado de rutas
+
+Se utiliza `react-router-dom` para la navegación entre rutas públicas y privadas.
+
+---
+
+## 🖼 Capturas del Sistema
+
+### 🔐 Login
+
+![Login](capturas/login.png)
+
+---
+
+### 📊 Panel Principal
+
+![Panel](capturas/panel.png)
+
+---
+
+## 🧭 Rutas Principales
+
+| Ruta | Descripción |
+|------|------------|
+| `/` | Login |
+| `/panel` | Dashboard principal |
+| `/panel/usuarios` | Gestión de usuarios |
+| `/panel/empresa` | Gestión de empresas |
+| `*` | Página no encontrada (404) |
+
+---
+
+## 🎨 Personalización
+
+El sistema utiliza **TailwindCSS**, lo que permite:
+
+- Modificar colores fácilmente
+- Ajustar tipografías
+- Cambiar sombras y bordes
+- Implementar modo oscuro
+- Crear componentes reutilizables
+
+Archivo principal de estilos:
+
+```
+src/assets/tailwind.css
+```
+
+---
+
+## 📌 Librerías Instaladas
+
+```bash
+react-router-dom
+lucide-react
+tailwindcss
+@tailwindcss/vite
+```
+
+---
+
+## 🧑‍💻 Autor
+
+**Raúl Hacho Cutipa**  
+Ingeniería de Sistemas e Informática  
+Desarrollador Web & Mobile
+
+---
+
+## 📄 Licencia
+
+Proyecto de uso libre para fines educativos y profesionales.
